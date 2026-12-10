@@ -1,0 +1,37 @@
+:root {
+  --desk: #e9eef6; --paper: #fff; --ink: #172554; --muted: #546083;
+  --accent: #3446d4; --margin: #f08a9b; --rule: #dbe5f5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 Figtree, system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 56px 20px; }
+h1 { margin: 0; font: 700 2.75rem/1.1 "Bricolage Grotesque", system-ui, sans-serif; }
+.intro { margin: 8px 0 24px; color: var(--muted); }
+form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+input, button { font: inherit; color: inherit; }
+input { flex: 1 1 240px; padding: 12px 16px; border: 1px solid #bcc8e0; border-radius: 10px; background: var(--paper); }
+button { padding: 11px 20px; border: 1px solid #bcc8e0; border-radius: 10px; background: var(--paper); cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.error { color: #a3162f; }
+button.card { display: grid; width: 100%; padding: 0; border: 0; background: none; perspective: 1200px; }
+.face {
+  grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 24px; min-height: 320px; padding: 40px 32px 32px 64px; border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 40px, var(--margin) 40px 42px, transparent 42px),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px),
+    var(--paper);
+  box-shadow: 0 12px 30px #1725541f;
+  backface-visibility: hidden; transition: transform .5s;
+  font-size: 1.25rem; font-weight: 400; overflow-wrap: anywhere;
+}
+.face strong { font: 600 1.6rem/1.3 "Bricolage Grotesque", system-ui, sans-serif; }
+.face small { color: var(--muted); font-size: .85rem; }
+.back { transform: rotateY(180deg); }
+.flipped .face { transform: rotateY(-180deg); }
+.flipped .back { transform: rotateY(0); }
+nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.empty { display: grid; place-items: center; min-height: 320px; border: 2px dashed #bcc8e0; border-radius: 6px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
